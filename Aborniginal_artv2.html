@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indigenous Gold Coast - Ngarang-Wal & Jellurgal</title>
+    <style>
+        /* 
+           澳洲原住民配色主題 (Aboriginal & Torres Strait Islander Palette Inspiration)
+           Red: The earth / Yellow: The sun / Black: The people 
+        */
+        :root {
+            --primary-ochre: #cc4125;   /* 赭紅色：代表澳洲紅土大地 */
+            --accent-yellow: #f6b21c;   /* 太陽黃：代表太陽 */
+            --text-black: #222222;      /* 炭黑色：主要閱讀文字 */
+            --text-aux: #666666;        /* 輔助文字（中文）顏色 */
+            --bg-warm: #fffbf2;         /* 暖米白背景：更明亮舒適 */
+            --card-white: #ffffff;      /* 卡片背景 */
+            --highlight-bg: #fff5e6;    /* 淺橘色高亮區塊 */
+            --border-color: #e0e0e0;
+        }
+
+        /* 深色模式支援 (改為暖色調的深色模式) */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary-ochre: #e06666;
+                --accent-yellow: #f1c232;
+                --text-black: #eeeeee;
+                --text-aux: #aaaaaa;
+                --bg-warm: #1c1c1c;
+                --card-white: #2b2b2b;
+                --highlight-bg: #3e2e2e;
+                --border-color: #444444;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-black);
+            background-color: var(--bg-warm);
+            margin: 0;
+            padding: 0;
+            font-size: 17px;
+        }
+
+        /* 響應式容器 */
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header 區域 */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        h1 {
+            color: var(--text-black);
+            margin: 0 0 10px 0;
+            line-height: 1.3;
+            font-weight: 800;
+        }
+
+        .zh-title {
+            color: var(--primary-ochre);
+            font-size: 1.3rem;
+            font-weight: normal;
+            font-family: "Microsoft JhengHei", sans-serif;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* 原住民旗幟風格的分隔線 */
+        .divider {
+            height: 6px;
+            width: 80px;
+            margin: 20px auto;
+            background: linear-gradient(to right, #000000 33%, #cc4125 33%, #cc4125 66%, #f6b21c 66%);
+            border-radius: 3px;
+        }
+
+        /* 標題樣式 */
+        h2 {
+            color: var(--primary-ochre);
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--accent-yellow);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        h2 span.zh-sub {
+            font-size: 0.6em;
+            color: var(--text-aux);
+            margin-left: 10px;
+            font-weight: normal;
+        }
+
+        h3 {
+            color: var(--text-black);
+            margin-top: 30px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-left: 4px solid var(--accent-yellow);
+            padding-left: 12px;
+        }
+
+        h3 span.zh-sub {
+            font-size: 0.8em;
+            color: var(--text-aux);
+            font-weight: normal;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* 卡片區塊 */
+        .section {
+            background-color: var(--card-white);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        /* 文字排版：英文為主，中文為輔 */
+        p { margin-bottom: 1rem; }
+
+        .zh-text {
+            color: var(--text-aux);
+            font-family: "Microsoft JhengHei", sans-serif;
+            font-size: 0.95em;
+            margin-top: -5px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* 列表優化 */
+        ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 3px solid var(--border-color);
+            transition: border-left-color 0.3s;
+        }
+
+        li:hover { border-left-color: var(--primary-ochre); }
+
+        li strong {
+            color: var(--text-black);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        li span.zh-desc {
+            display: block;
+            color: var(--text-aux);
+            font-size: 0.9em;
+            margin-top: 2px;
+        }
+
+        /* 重點強調區塊 */
+        .highlight {
+            background-color: var(--highlight-bg);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 1px dashed var(--primary-ochre);
+            text-align: center;
+        }
+
+        .highlight p {
+            margin-bottom: 15px;
+            font-style: italic;
+            font-size: 1.1em;
+            color: var(--primary-ochre);
+            font-weight: 500;
+        }
+        
+        .highlight .zh-text {
+            color: var(--text-aux);
+            font-style: normal;
+            font-size: 1em;
+            font-weight: normal;
+        }
+
+        /* 連結 */
+        a {
+            color: var(--primary-ochre);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-yellow);
+            transition: all 0.2s;
+        }
+
+        a:hover {
+            background-color: var(--accent-yellow);
+            color: #000;
+        }
+
+        /* 媒體查詢 - 手機版優化 */
+        @media screen and (max-width: 768px) {
+            body { font-size: 16px; }
+            .container { padding: 15px; }
+            .section { padding: 25px 20px; }
+            h1 { font-size: 1.8rem; }
+            .zh-title { font-size: 1.1rem; }
+            h2 { font-size: 1.5rem; }
+            h2 span.zh-sub { display: block; margin-left: 0; margin-top: 5px; }
+            h3 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Indigenous Gold Coast Experience</h1>
+        <span class="zh-title">黃金海岸原住民文化體驗</span>
+        <div class="divider"></div>
+        <p style="text-align: center; color: var(--text-aux);">Featuring Ngarang-Wal & Jellurgal Cultural Centre</p>
+    </header>
+
+    <!-- Ngarang-Wal Section -->
+    <div class="section">
+        <h2>About Ngarang-Wal <span class="zh-sub">關於 Ngarang-Wal 協會</span></h2>
+
+        <p>The Ngarang-Wal Gold Coast Aboriginal Association Incorporated represents the Traditional Owners of the Gold Coast area. The association comprises Kombumerri descendants, the true Traditional Owners who have lived here for thousands of years.</p>
+        <p class="zh-text">Ngarang-Wal 黃金海岸原住民協會代表了本地區的傳統擁有者。該協會由 Kombumerri 族後裔組成，他們是這片土地真正的守護者，已在此生活了數千年。</p>
+
+        <p>Their traditional territory extends from Coomera River in the north to Tweed River in the south. "Ngarang-Wal" translates to "Nerang River," reflecting the Kombumerri people's deep connection to the river as a food source and transport passage.</p>
+        <p class="zh-text">他們的傳統領地北至庫米拉河，南至特威德河。「Ngarang-Wal」意為「尼讓河」，反映了 Kombumerri 族人與河流的深厚連結。</p>
+        
+        <h3>Cultural Activities <span class="zh-sub">文化活動</span></h3>
+        <ul>
+            <li>
+                <strong>Boomerang Throwing & Didgeridoo</strong>
+                <span class="zh-desc">Learn traditional hunting skills and musical instruments.</span>
+                <span class="zh-desc">回力鏢與迪吉里杜管 - 學習傳統狩獵技能與樂器演奏。</span>
+            </li>
+            <li>
+                <strong>Land & Sea Ranger Program</strong>
+                <span class="zh-desc">Participate in ecological restoration and learn how to care for Country.</span>
+                <span class="zh-desc">陸海護林員計畫 - 參與生態復育，學習如何照顧土地。</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Jellurgal Section -->
+    <div class="section">
+        <h2>Experience Jellurgal <span class="zh-sub">探索 Jellurgal 文化中心</span></h2>
+        
+        <p>Jellurgal Aboriginal Cultural Centre is the Gold Coast's only dedicated Aboriginal cultural centre, located at the foot of the sacred mountain, Jellurgal (Burleigh Headland).</p>
+        <p class="zh-text">Jellurgal 原住民文化中心是黃金海岸唯一專門的原住民文化中心，坐落於聖山 Jellurgal（伯利角）的山腳下。</p>
+
+        <h3>Signature Tours <span class="zh-sub">精選導覽行程</span></h3>
+        
+        <ul>
+            <li>
+                <strong>Jellurgal Walkabout</strong>
+                <span class="zh-desc">A guided walk around the "Dreaming Mountain." Hear Dreamtime stories, learn about bush tucker, and witness an Ochre Ceremony.</span>
+                <span class="zh-desc">Jellurgal 徒步導覽 - 環繞「夢幻之山」的導覽。聆聽夢創時代的故事，認識叢林食物 (Bush Tucker)，並見證傳統赭石儀式。</span>
+            </li>
+            <li>
+                <strong>Jellurgal Journey</strong>
+                <span class="zh-desc">A comprehensive 3.5-hour experience including a traditional dance performance, Aboriginal art workshop, and a guided walk.</span>
+                <span class="zh-desc">Jellurgal 深度之旅 - 為期 3.5 小時的完整體驗，包含傳統舞蹈表演、原住民藝術工作坊以及徒步導覽。</span>
+            </li>
+        </ul>
+
+        <h3>Cultural Significance <span class="zh-sub">文化意義</span></h3>
+        <ul>
+            <li>
+                <strong>The Dreaming Mountain</strong>
+                <span class="zh-desc">Learn the creation story of Jellurgal (Burleigh Headland) and its spiritual importance to the Yugambeh people.</span>
+                <span class="zh-desc">夢幻之山 - 了解 Jellurgal（伯利角）的創世傳說及其對 Yugambeh 族人的精神重要性。</span>
+            </li>
+            <li>
+                <strong>Bush Tucker & Medicine</strong>
+                <span class="zh-desc">Discover how local plants were used for food and medicine for thousands of years.</span>
+                <span class="zh-desc">叢林食物與藥草 - 探索數千年來當地植物如何被用作食物與藥物。</span>
+            </li>
+        </ul>
+
+        <p style="margin-top: 20px;">
+            <strong>Visit Jellurgal:</strong> <a href="https://www.jellurgal.com.au" target="_blank">www.jellurgal.com.au</a>
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Educational Value <span class="zh-sub">教育價值</span></h2>
+
+        <h3>🔬 Living History & Ecology <span class="zh-sub">活歷史與生態學</span></h3>
+        <ul>
+            <li>
+                <strong>Connection to Country</strong>
+                <span class="zh-desc">Understand the spiritual and physical bond between Aboriginal people and the land.</span>
+                <span class="zh-desc">與土地的連結 - 理解原住民與土地之間在精神與實質上的緊密紐帶。</span>
+            </li>
+            <li>
+                <strong>Sustainability Wisdom</strong>
+                <span class="zh-desc">Learn sustainable practices that have preserved the Australian environment for millennia.</span>
+                <span class="zh-desc">永續智慧 - 學習數千年來保護澳洲環境的永續實踐方式。</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <p>"To touch the spirit that lives in the heart of the Gold Coast, you must walk the land with those who know its ancient stories."</p>
+        <p class="zh-text">「想要觸摸黃金海岸核心的精神，你必須與那些知曉古老故事的人一同行走在這片土地上。」</p>
+    </div>
+
+    <div class="section">
+        <h2>🌟 Summary <span class="zh-sub">總結</span></h2>
+        
+        <p>Combining the authentic heritage of <strong>Ngarang-Wal</strong> with the immersive experiences at <strong>Jellurgal Cultural Centre</strong>, students are offered a profound journey into Australian Aboriginal culture. From the banks of the Nerang River to the sacred slopes of Burleigh Headland, this experience connects the past with the present.</p>
+        <p class="zh-text">結合 <strong>Ngarang-Wal</strong> 的真實傳承與 <strong>Jellurgal 文化中心</strong> 的沉浸式體驗，學生將踏上一段深入澳洲原住民文化的旅程。從尼讓河畔到伯利角的聖山坡地，這次體驗將過去與現在緊密連結。</p>
+        
+        <p><strong>Let's embrace the wisdom of the world's oldest living culture!</strong></p>
+        <p class="zh-text"><strong>讓我們一同擁抱世界上最古老現存文化的智慧！</strong></p>
+    </div>
+
+</div>
+
+</body>
+</html>
